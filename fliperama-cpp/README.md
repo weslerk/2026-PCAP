@@ -1,54 +1,54 @@
-# Fliperama em C++ (MeuApp v4.0)
+# Fliperama em C++
 
-Wesley · Aula 32 · Pensamento Computacional, Algoritmos e Programação
+Wesley · MeuApp v4.0 · Aula 32
 
 ## O que é
 
-O menu permite cadastrar, listar e excluir jogadores, além de abrir o Adivinhe o Número.
-É a versão em C++ do [fliperama em C](../fliperama-c). Os apelidos e as partidas ficam em dois `vectors` e são gravados no CSV ao sair.
+O fliperama tem o Adivinhe o Número e o Desafio da Tabuada. Na Tabuada são três multiplicações e dois acertos dão a vitória. O ranking conta as partidas concluídas. [Versão original da Tabuada em Python](../fliperama/meujogo.py)
 
-## Como compilar e rodar
-
-Na raiz do repositório, execute:
+## Como rodar
 
 ```bash
 cd fliperama-cpp
-g++ -Wall fliperama.cpp -o fliperama
+g++ -std=c++17 -Wall -Wextra fliperama.cpp -o fliperama
 ./fliperama
 ```
 
-Use 1 para jogar, 2 para cadastrar, 3 para listar, 4 para excluir e 0 para salvar e sair.
-Ao excluir, digite o apelido e confirme com 1. Use 0 para cancelar a exclusão.
-Cadastre o apelido antes da primeira partida. Ele precisa ser único e sem espaços ou vírgulas.
-O jogo aceita palpites de 1 a 100 e só conta a partida depois do acerto.
+Use 1 ou 5 para jogar, 2 para cadastrar, 3 para listar, 4 para excluir, 6 para editar, 7 para ver o ranking e 0 para sair. O apelido precisa ser único, sem espaços nem vírgulas.
+
+Exemplo de ranking após uma partida de teste da Tabuada.
+
+```text
+RANKING POR PARTIDAS
+1. Lia | 1 partidas
+```
 
 ## Arquivos
 
-- `fliperama.cpp` contém o menu, o cadastro, o jogo e as funções de arquivo.
-- `jogadores.csv` guarda o apelido e a quantidade de partidas de cada jogador, separados por vírgula. O cadastro inicial veio da versão em C.
+- [fliperama.cpp](fliperama.cpp) tem o menu, o cadastro e os jogos.
+- [jogadores.csv](jogadores.csv) guarda o apelido e o total de partidas. O programa carrega o cadastro ao abrir e salva depois de cada alteração ou partida concluída.
 
-## C × C++: o que mudou
+## Comparação entre C e C++
 
-| O que | No [fliperama.c](../fliperama-c/fliperama.c) | No fliperama.cpp |
+| Operação | [C](../fliperama-c/fliperama.c) | [C++](fliperama.cpp) |
 |---|---|---|
-| Guardar um jogador | Linha 90: `strcpy(nomes[total], novo_nome)` copia o apelido para o vetor. | Linhas 86–87: `push_back` acrescenta o apelido e a contagem inicial aos dois `vectors`. |
-| Comparar apelidos | Linha 67: `strcmp(nomes[indice], nome_busca) == 0` compara os textos. | Linha 69: `apelidos[i] == procurado` compara as duas `strings`. |
-| Função de cadastro | Linha 74: `int cadastrar(..., int total)` recebe o total. Na linha 93, devolve o total atualizado. | Linha 76: `void cadastrar(...)` recebe os dois `vectors` por referência e altera os originais. |
+| Ler números | `scanf` lê um inteiro. | `getline` lê a linha e `istringstream` valida a entrada. |
+| Guardar apelidos | `strcpy` copia o texto para um vetor de `char`. | `push_back` guarda a `string`. |
+| Buscar jogador | `strcmp` compara os apelidos. | `==` compara as `strings`. |
+| Atualizar o cadastro | `cadastrar` devolve o novo total. | `cadastrar` altera os dois `vectors` por referência. |
+| Controlar o tamanho | `CAPACIDADE` limita o cadastro a 50. | `size()` indica o tamanho atual do `vector`. |
+| Gravar o CSV | `fopen` e `fprintf` gravam os dados. | `ofstream` grava em um arquivo temporário antes da troca. |
 
 ## O que o C++ decidiu por mim
 
-O `vector` reserva mais espaço quando o cadastro cresce. A quantidade vem de `size()`.
-A `string` gerencia o espaço do apelido e permite comparar os textos diretamente com `==`.
-Ao excluir, `erase` desloca os elementos seguintes. Removo o mesmo índice do vetor de apelidos e do vetor de partidas para manter os pares.
+O `vector` aumenta o espaço quando entra um jogador, e a `string` cuida do tamanho do apelido. Os dois vetores usam a mesma posição para o apelido e a contagem. Na exclusão, `erase` tira essa posição dos dois. O ranking ordena só as posições, então a lista de cadastro mantém a ordem original.
 
 ## Autoavaliação
 
-| Critério | Conceito esperado | Onde se prova |
-|---|---|---|
-| 1. Estrutura, compilação e Git | C | `fliperama.cpp`, linhas 1–8 e 21: cabeçalho LIAC e dono. `.gitignore`, linhas 12–13: executáveis ignorados. A compilação com `-Wall` passou sem avisos. |
-| 2. Cadastro, vectors e referência | C | `fliperama.cpp`, linhas 34–48 e 66–124: valida a opção, busca, recusa duplicata, cadastra, lista e exclui com confirmação. |
-| 3. Jogo e partidas | C | `fliperama.cpp`, linhas 126–155: exige jogador cadastrado, aceita palpites de 1 a 100 e soma a partida depois do acerto. |
-| 4. Persistência | C | `fliperama.cpp`, linhas 158–213: usa `ofstream` e `ifstream`. As linhas 229 e 248 carregam ao abrir e salvam ao sair. `jogadores.csv`, linhas 1–3: cadastro inicial. |
-| 5. Documentação e comparação | C | Este README tem as seis seções, a tabela com três comparações e a explicação de `vector` e `string`. |
+Conceito esperado **B**. Meta **A**.
 
-A implementação, os testes locais e este rascunho de autoavaliação foram preparados com ajuda do Codex.
+1. **Estrutura e Git (B).** Cabeçalho LIAC, menu com o nome do dono e executáveis no `.gitignore`.
+2. **Cadastro (B).** Dois vetores por referência, edição de apelidos, exclusão confirmada e ranking.
+3. **Jogos (B).** Adivinhe e Tabuada contam a partida ao terminar.
+4. **Persistência (B).** O CSV carrega ao abrir e é atualizado após alterações e partidas.
+5. **Documentação (B).** Comando para rodar e seis comparações entre C e C++.

@@ -4,15 +4,18 @@
  * Autor: Wesley
  * LIAC: O menu le uma opcao e usa dois vectors para guardar os jogadores.
  * Um vector tem os apelidos, e o outro tem as partidas na mesma ordem.
- * O Adivinhe so conta a partida do jogador que termina o jogo.
+ * O Adivinhe e o Desafio da Tabuada contam partidas completas.
+ * O ranking ordena os indices sem mudar o cadastro.
  * O CSV guarda um apelido e seu numero de partidas por linha.
  */
+#include <algorithm>
 #include <cstdlib>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <numeric>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -99,40 +102,105 @@ void listar(const vector<string> &apelidos, const vector<int> &partidas) {
     }
 }
 
-void excluir(vector<string> &apelidos, vector<int> &partidas) {
+bool excluir(vector<string> &apelidos, vector<int> &partidas) {
     titulo("EXCLUIR JOGADOR");
     string apelido;
     if (!ler_apelido("Apelido a excluir", apelido)) {
-        return;
+        return false;
     }
 
     int posicao = buscar(apelidos, apelido);
     if (posicao == -1) {
         cout << "Jogador nao encontrado.\n";
-        return;
+        return false;
     }
 
     if (ler_numero("Excluir " + apelido + " (1 confirma, 0 cancela)", 0, 1) != 1) {
         cout << "Exclusao cancelada.\n";
-        return;
+        return false;
     }
 
     // Os elementos seguintes mudam de posicao nos dois vectors.
     apelidos.erase(apelidos.begin() + posicao);
     partidas.erase(partidas.begin() + posicao);
     cout << "Jogador " << apelido << " excluido.\n";
+    return true;
 }
 
-void jogar_adivinhe(const vector<string> &apelidos, vector<int> &partidas) {
-    titulo("ADIVINHE O NUMERO");
+bool alterar_apelido(vector<string> &apelidos) {
+    titulo("ALTERAR APELIDO");
+    string atual;
+    if (!ler_apelido("Apelido atual", atual)) {
+        return false;
+    }
+
+    int posicao = buscar(apelidos, atual);
+    if (posicao == -1) {
+        cout << "Jogador nao encontrado.\n";
+        return false;
+    }
+
+    string novo;
+    if (!ler_apelido("Novo apelido (sem espacos)", novo)) {
+        return false;
+    }
+    if (novo == atual) {
+        cout << "O apelido continua igual.\n";
+        return false;
+    }
+    if (buscar(apelidos, novo) != -1) {
+        cout << "Esse apelido ja esta cadastrado.\n";
+        return false;
+    }
+
+    apelidos[posicao] = novo;
+    cout << "Apelido alterado de " << atual << " para " << novo << ".\n";
+    return true;
+}
+
+void mostrar_ranking(const vector<string> &apelidos, const vector<int> &partidas) {
+    titulo("RANKING POR PARTIDAS");
+    if (apelidos.empty()) {
+        cout << "Nenhum jogador cadastrado ainda.\n";
+        return;
+    }
+
+    // Ordena os indices pela contagem e conserva a ordem do cadastro nos empates.
+    vector<size_t> ordem(apelidos.size());
+    iota(ordem.begin(), ordem.end(), size_t{0});
+    stable_sort(ordem.begin(), ordem.end(), [&partidas](size_t a, size_t b) {
+        return partidas[a] > partidas[b];
+    });
+
+    for (size_t i = 0; i < ordem.size(); i++) {
+        size_t posicao = ordem[i];
+        cout << i + 1 << ". " << apelidos[posicao] << " | " << partidas[posicao] << " partidas\n";
+    }
+}
+
+int escolher_jogador(const vector<string> &apelidos) {
     string jogador;
     if (!ler_apelido("Quem vai jogar", jogador)) {
-        return;
+        return -1;
     }
     int posicao = buscar(apelidos, jogador);
     if (posicao == -1) {
         cout << "Cadastre esse apelido antes de jogar.\n";
-        return;
+    }
+    return posicao;
+}
+
+void contar_partida(vector<int> &partidas, int posicao) {
+    if (partidas[posicao] < numeric_limits<int>::max()) {
+        partidas[posicao]++;
+    }
+}
+
+bool jogar_adivinhe(const vector<string> &apelidos, vector<int> &partidas) {
+    titulo("ADIVINHE O NUMERO");
+    int posicao = escolher_jogador(apelidos);
+    if (posicao == -1) {
+        return false;
     }
 
     int sorteado = rand() % 100 + 1;
@@ -141,7 +209,7 @@ void jogar_adivinhe(const vector<string> &apelidos, vector<int> &partidas) {
     while (true) {
         int palpite = ler_numero("Seu palpite", 1, 100);
         if (palpite == -1) {
-            return;
+            return false;
         }
         tentativas++;
         if (palpite == sorteado) {
@@ -149,10 +217,42 @@ void jogar_adivinhe(const vector<string> &apelidos, vector<int> &partidas) {
         }
         cout << (palpite < sorteado ? "Maior!\n" : "Menor!\n");
     }
-    if (partidas[posicao] < numeric_limits<int>::max()) {
-        partidas[posicao]++;
+    contar_partida(partidas, posicao);
+    cout << "Acertou em " << tentativas << " tentativas, " << apelidos[posicao] << "!\n";
+    return true;
+}
+
+bool jogar_tabuada(const vector<string> &apelidos, vector<int> &partidas) {
+    titulo("DESAFIO DA TABUADA");
+    int posicao = escolher_jogador(apelidos);
+    if (posicao == -1) {
+        return false;
     }
-    cout << "Acertou em " << tentativas << " tentativas, " << jogador << "!\n";
+
+    int pontos = 0;
+    const int rodadas = 3;
+    for (int rodada = 1; rodada <= rodadas; rodada++) {
+        int primeiro = rand() % 10 + 1;
+        int segundo = rand() % 10 + 1;
+        int produto = primeiro * segundo;
+        cout << "Rodada " << rodada << " de " << rodadas << '\n';
+        int resposta = ler_numero("Quanto e " + to_string(primeiro) + " x " + to_string(segundo), 0, 100);
+        if (resposta == -1) {
+            return false;
+        }
+        if (resposta == produto) {
+            pontos++;
+            cout << "Acertou!\n";
+        } else {
+            cout << "Errou. A resposta era " << produto << ".\n";
+        }
+        linha();
+    }
+
+    contar_partida(partidas, posicao);
+    cout << "Voce fez " << pontos << " ponto(s).\n";
+    titulo(pontos >= 2 ? "VOCE VENCEU O DESAFIO!" : "TENTE NOVAMENTE!");
+    return true;
 }
 
 bool salvar(const vector<string> &apelidos, const vector<int> &partidas) {
@@ -218,6 +318,9 @@ void mostrar_menu() {
     cout << "[2] Cadastrar jogador\n";
     cout << "[3] Listar jogadores\n";
     cout << "[4] Excluir jogador\n";
+    cout << "[5] Desafio da Tabuada\n";
+    cout << "[6] Alterar apelido\n";
+    cout << "[7] Ranking por partidas\n";
     cout << "[0] Sair\n";
     linha();
 }
@@ -229,20 +332,42 @@ int main() {
     if (!carregar(apelidos, partidas)) {
         return EXIT_FAILURE;
     }
+    cout << "Jogadores carregados: " << apelidos.size() << '\n';
     while (true) {
         mostrar_menu();
-        int escolha = ler_numero("Sua escolha", 0, 4);
+        int escolha = ler_numero("Sua escolha", 0, 7);
         if (escolha <= 0) {
             break;
         }
-        if (escolha == 1) {
-            jogar_adivinhe(apelidos, partidas);
-        } else if (escolha == 2) {
-            cadastrar(apelidos, partidas);
-        } else if (escolha == 3) {
-            listar(apelidos, partidas);
-        } else {
-            excluir(apelidos, partidas);
+        bool mudou = false;
+        switch (escolha) {
+            case 1:
+                mudou = jogar_adivinhe(apelidos, partidas);
+                break;
+            case 2: {
+                size_t quantidade_anterior = apelidos.size();
+                cadastrar(apelidos, partidas);
+                mudou = apelidos.size() != quantidade_anterior;
+                break;
+            }
+            case 3:
+                listar(apelidos, partidas);
+                break;
+            case 4:
+                mudou = excluir(apelidos, partidas);
+                break;
+            case 5:
+                mudou = jogar_tabuada(apelidos, partidas);
+                break;
+            case 6:
+                mudou = alterar_apelido(apelidos);
+                break;
+            case 7:
+                mostrar_ranking(apelidos, partidas);
+                break;
+        }
+        if (mudou && !salvar(apelidos, partidas)) {
+            return EXIT_FAILURE;
         }
     }
     if (!salvar(apelidos, partidas)) {
