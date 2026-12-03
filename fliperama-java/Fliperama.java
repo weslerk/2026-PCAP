@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -23,6 +24,7 @@ class Jogador {
 public class Fliperama {
     static final String DONO = "Wesley";
     static final File ARQUIVO = new File("jogadores.csv");
+    static final String[] JOGADAS = {"PEDRA", "PAPEL", "TESOURA"};
     static final Scanner teclado = new Scanner(System.in);
     static final Random sorteio = new Random();
 
@@ -62,6 +64,7 @@ public class Fliperama {
         System.out.println("[2] Cadastrar jogador");
         System.out.println("[3] Listar jogadores");
         System.out.println("[4] Excluir jogador");
+        System.out.println("[5] Pedra, Papel e Tesoura");
         System.out.println("[0] Sair");
     }
 
@@ -112,19 +115,34 @@ public class Fliperama {
     static int buscar(ArrayList<Jogador> cadastro, String apelido) {
         for (int i = 0; i < cadastro.size(); i++) {
             Jogador jogador = cadastro.get(i);
-            if (jogador.apelido.equalsIgnoreCase(apelido)) {
+            if (jogador.apelido.toLowerCase(Locale.ROOT).equals(apelido.toLowerCase(Locale.ROOT))) {
                 return i;
             }
         }
         return -1;
     }
 
-    static void jogarAdivinhe(ArrayList<Jogador> cadastro) throws IOException {
-        titulo("ADIVINHE O NUMERO");
+    static int escolherJogador(ArrayList<Jogador> cadastro) {
         String apelido = lerTexto("Quem vai jogar");
         int posicao = buscar(cadastro, apelido);
         if (posicao == -1) {
             System.out.println("Cadastre esse apelido antes de jogar.");
+        }
+        return posicao;
+    }
+
+    static void registrarPartida(ArrayList<Jogador> cadastro, int posicao) throws IOException {
+        Jogador jogador = cadastro.get(posicao);
+        if (jogador.partidas < Integer.MAX_VALUE) {
+            jogador.partidas++;
+        }
+        salvar(cadastro);
+    }
+
+    static void jogarAdivinhe(ArrayList<Jogador> cadastro) throws IOException {
+        titulo("ADIVINHE O NUMERO");
+        int posicao = escolherJogador(cadastro);
+        if (posicao == -1) {
             return;
         }
 
@@ -144,10 +162,47 @@ public class Fliperama {
             palpite = lerNumero("Seu palpite", 1, 100);
             tentativas++;
         }
+        registrarPartida(cadastro, posicao);
         Jogador jogador = cadastro.get(posicao);
-        jogador.partidas++;
-        salvar(cadastro);
         System.out.println("Acertou em " + tentativas + " tentativa(s), " + jogador.apelido + "!");
+    }
+
+    static String lerJogada() {
+        String jogada = lerTexto("PEDRA, PAPEL ou TESOURA").toUpperCase(Locale.ROOT);
+        while (!jogada.equals("PEDRA") && !jogada.equals("PAPEL") && !jogada.equals("TESOURA")) {
+            if (!teclado.hasNextLine()) {
+                return "";
+            }
+            System.out.println("Jogada invalida.");
+            jogada = lerTexto("PEDRA, PAPEL ou TESOURA").toUpperCase(Locale.ROOT);
+        }
+        return jogada;
+    }
+
+    static void jogarPedraPapelTesoura(ArrayList<Jogador> cadastro) throws IOException {
+        titulo("PEDRA, PAPEL E TESOURA");
+        int posicao = escolherJogador(cadastro);
+        if (posicao == -1) {
+            return;
+        }
+        String jogada = lerJogada();
+        if (jogada.isEmpty()) {
+            return;
+        }
+
+        String computador = JOGADAS[sorteio.nextInt(JOGADAS.length)];
+        boolean venceu = (jogada.equals("PEDRA") && computador.equals("TESOURA"))
+                || (jogada.equals("PAPEL") && computador.equals("PEDRA"))
+                || (jogada.equals("TESOURA") && computador.equals("PAPEL"));
+        registrarPartida(cadastro, posicao);
+        System.out.println("Computador: " + computador);
+        if (jogada.equals(computador)) {
+            System.out.println("Empate!");
+        } else if (venceu) {
+            System.out.println("Voce ganhou!");
+        } else {
+            System.out.println("Computador ganhou!");
+        }
     }
 
     static ArrayList<Jogador> carregar() throws IOException {
@@ -206,7 +261,7 @@ public class Fliperama {
     public static void main(String[] args) throws IOException {
         ArrayList<Jogador> cadastro = carregar();
         mostrarMenu();
-        int opcao = lerNumero("Sua escolha", 0, 4);
+        int opcao = lerNumero("Sua escolha", 0, 5);
         while (opcao > 0) {
             if (opcao == 1) {
                 jogarAdivinhe(cadastro);
@@ -214,11 +269,13 @@ public class Fliperama {
                 cadastrar(cadastro);
             } else if (opcao == 3) {
                 listar(cadastro);
-            } else {
+            } else if (opcao == 4) {
                 excluir(cadastro);
+            } else {
+                jogarPedraPapelTesoura(cadastro);
             }
             mostrarMenu();
-            opcao = lerNumero("Sua escolha", 0, 4);
+            opcao = lerNumero("Sua escolha", 0, 5);
         }
         salvar(cadastro);
         System.out.println("Ate a proxima!");
