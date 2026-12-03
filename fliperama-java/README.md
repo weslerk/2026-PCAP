@@ -48,5 +48,3 @@ Conceito pretendido **B**.
 - Jogos: Adivinhe e Pedra, Papel e Tesoura nas linhas 142–198.
 - Persistência: gravação na linha 243, leitura na 208 e três cadastros no CSV.
 - Comparação: seis operações na tabela e a explicação de `IOException` acima.
-
-Foi usada IA para ajudar a escrever e implementar parte do código, testar o programa e revisar este README.
