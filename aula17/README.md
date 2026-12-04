@@ -8,6 +8,6 @@ Execute `python ppt.py` nesta pasta. São cinco rodadas. Empates valem zero pont
 
 Conceito pretendido **B**.
 
-- `ppt.py`, linhas 7–11 e 23–31: regra e placar da partida.
-- Linhas 14–20: normalização do texto e validação.
-- Linhas 4 e 17: abreviações `pe`, `pa` e `te`.
+- `ppt.py`, linhas 15–19 e 31–39: regra e placar da partida.
+- Linhas 22–28: normalização do texto e validação.
+- Linhas 12 e 25: abreviações `pe`, `pa` e `te`.

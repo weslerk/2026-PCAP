@@ -1,3 +1,11 @@
+# =========================================================================
+# Disciplina  : Pensamento Computacional, Algoritmos e Programação (PCAP)
+# Aula        : 17
+# Projeto     : Jogo "Pedra, Papel e Tesoura"
+# Arquivo     : ppt.py
+# Autor       : Wesley Gustavo dos Santos Rodrigues
+# =========================================================================
+
 from random import choice
 
 JOGADAS = ["pedra", "papel", "tesoura"]

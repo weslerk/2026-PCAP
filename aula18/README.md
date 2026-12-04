@@ -8,6 +8,6 @@ Execute `python par_impar.py` nesta pasta. Escolha a dificuldade, digite um núm
 
 Conceito pretendido **B**.
 
-- `par_impar.py`, linhas 4–21: validação do número e da aposta.
-- Linhas 24–26 e 33–41: regra com `%`, rodadas e placar.
-- Linhas 30–31: dificuldade com números de 0 a 5 ou de 0 a 10.
+- `par_impar.py`, linhas 12–29: validação do número e da aposta.
+- Linhas 32–34 e 41–49: regra com `%`, rodadas e placar.
+- Linhas 38–39: dificuldade com números de 0 a 5 ou de 0 a 10.

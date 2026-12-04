@@ -1,4 +1,11 @@
-"""Adivinhe o Número — Wesley Gustavo dos Santos Rodrigues, Aula 16."""
+# =========================================================================
+# Disciplina  : Pensamento Computacional, Algoritmos e Programação (PCAP)
+# Aula        : 16
+# Projeto     : Jogo "Adivinhe o Número"
+# Arquivo     : adivinhe.py
+# Autor       : Wesley Gustavo dos Santos Rodrigues
+# Data        : 25/06/2026
+# =========================================================================
 
 from random import randint
 

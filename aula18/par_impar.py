@@ -1,3 +1,11 @@
+# =========================================================================
+# Disciplina  : Pensamento Computacional, Algoritmos e Programação (PCAP)
+# Aula        : 18
+# Projeto     : Jogo "Par ou Ímpar"
+# Arquivo     : par_impar.py
+# Autor       : Wesley Gustavo dos Santos Rodrigues
+# =========================================================================
+
 from random import randint
 
 
