@@ -18,13 +18,13 @@ Escolha 4, digite seu apelido e responda às contas.
 
 ## O que foi reaproveitado
 
-| Função | Arquivo | Onde é usada |
-|---|---|---|
-| `titulo()` | `telas.py` | `meujogo.py`, linhas 17 e 47–49: mostra o título e o resultado. |
-| `linha()` | `telas.py` | `meujogo.py`, linha 42: separa as rodadas. |
-| `ler_numero()` | `modulos.py` | `meujogo.py`, linhas 26–30: lê a resposta de 0 a 100. |
-| Contagem de partidas | `placar.py` | `main.py`, linha 74: conta uma partida do jogo. |
-| `buscar()` | `jogadores.py` | `main.py`, linhas 76–80: procura o jogador. |
+| Peça | Módulo | Onde | Para quê |
+|---|---|---|---|
+| `titulo()` | `telas.py` | `meujogo.py:17,47–49` | Título e resultado. |
+| `linha()` | `telas.py` | `meujogo.py:42` | Separar rodadas. |
+| `ler_numero()` | `modulos.py` | `meujogo.py:26–30` | Validar a resposta de 0 a 100. |
+| `salvar_placar()` | `placar.py` | `main.py:65` | Gravar o placar ao sair. |
+| `buscar()` | `jogadores.py` | `main.py:75` | Identificar o jogador antes da partida. |
 
 ## Exemplo
 

@@ -28,12 +28,20 @@ def cadastrar(jogadores):
 
     apelido = ler_texto('Apelido (sem espacos)').lower()
 
+    if len(apelido.split()) != 1 or ',' in apelido:
+        print('Use um apelido sem espacos nem virgulas.')
+        linha()
+        return
     if buscar(jogadores, apelido) != -1:
         print('Esse apelido ja esta cadastrado.')
         linha()
         return
 
-    nome = ler_texto('Nome completo')
+    nome = ler_texto('Nome de exibicao')
+    if ',' in nome:
+        print('O nome nao pode conter virgula.')
+        linha()
+        return
 
     novo = [apelido, nome, '0']
     jogadores.append(novo)
@@ -99,8 +107,12 @@ def alterar(jogadores):
         print('Nao achei ninguem com esse apelido.')
     else:
         print('Nome atual: ' + jogadores[i][1])
-        jogadores[i][1] = ler_texto('Nome novo')
-        print('Pronto. Agora e ' + jogadores[i][1] + '.')
+        nome = ler_texto('Nome novo')
+        if ',' in nome:
+            print('O nome nao pode conter virgula.')
+        else:
+            jogadores[i][1] = nome
+            print('Pronto. Agora e ' + nome + '.')
 
     linha()
 

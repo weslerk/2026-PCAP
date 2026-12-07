@@ -71,14 +71,10 @@ while True:
         menu_jogadores(jogadores)
     else:
         indice = int(opcao) - 1
-        vezes_jogado[indice] = vezes_jogado[indice] + 1
-
         apelido = input('Quem vai jogar (apelido): ').strip().lower()
         i = buscar(jogadores, apelido)
 
-        if i != -1:
-            jogadores[i][2] = str(int(jogadores[i][2]) + 1)
-        else:
+        if i == -1:
             print('Apelido nao cadastrado. A partida sera aberta mesmo assim.')
 
         if opcao == '1':
@@ -89,5 +85,9 @@ while True:
             jogar_parimpar()
         else:
             jogar_meujogo()
+
+        vezes_jogado[indice] += 1
+        if i != -1:
+            jogadores[i][2] = str(int(jogadores[i][2]) + 1)
 
         input('Pressione Enter para voltar ao menu... ')
