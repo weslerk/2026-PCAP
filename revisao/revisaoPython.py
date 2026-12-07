@@ -16,11 +16,13 @@ G = str(input("Digite um texto: "))
 H = str(input("Digite outro texto: "))
 I = G + H
 # Booleano sao valores logicos, exemplo
-J = bool(input("Digite um valor booleano: "))
-K = bool(input("Digite outro valor booleano: "))
+J = input("Digite sim ou não: ").strip().lower() == "sim"
+K = input("Digite sim ou não novamente: ").strip().lower() == "sim"
 L = J and K
+print("As duas respostas foram sim?", L)
 #   2. Operadores
 #   sao simbolos que realizam operaçoes, exemplo + Adiçao, - Subtraçao, * Multiplicaçao, / Divisao, % Resto da Divisao, ** Potenciaçao, // Divisao Inteira
+print("10 % 3 =", 10 % 3)
 
 #   3. Entrada de Dados
 # input ele manda uma mensagem para o computador
@@ -31,9 +33,11 @@ input("Digite um valor: ")
 print("Hello World")
 
 #   5. Estrutura de Repetiçao
-#   while ele repete um bloco de codigo enquanto uma condiçao for verdadeira, exemplo
-while True:
-    print("Hello World")
+# while repete um bloco enquanto a condição for verdadeira.
+contador = 0
+while contador < 3:
+    print("Contador:", contador)
+    contador += 1
 #  for ele repete um bloco de codigo um numero determinado de vezes, exemplo
 for i in range(10):
     print("Hello World")
@@ -48,5 +52,3 @@ elif False:
 #   else ele so executa se todas as condiçoes anteriores forem falsas, exemplo
 else:
     print("Hello World")
-
-#   7. sub rotinas

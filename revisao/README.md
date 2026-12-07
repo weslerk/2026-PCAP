@@ -2,14 +2,12 @@
 
 Wesley — Aula 19.
 
-O `revisaoPython.py` tem os seis fundamentos e exemplos.
-Os arquivos `conserto1.py` até `conserto4.py` são os exercícios da oficina.
+Execute `python revisaoPython.py` para ver os seis fundamentos. Os exercícios `conserto1.py` a `conserto6.py` rodam separadamente.
 
 ## Autoavaliação
 
-Conceito esperado: C.
+Conceito pretendido **B**.
 
 - Fundamentos: seções 1 a 6 de `revisaoPython.py`.
-- Exemplos: linhas 7 a 13 de `revisaoPython.py`.
-- Consertos: `conserto1.py` até `conserto4.py`.
-- Organização: pasta `revisao` e commits no GitHub.
+- Exemplos: seção 2 mostra o resto da divisão e a seção 5 termina o `while` antes de iniciar o `for`.
+- Oficina: os seis consertos incluem o retorno da soma e a seleção validada de um jogo pela posição na lista.
