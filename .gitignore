@@ -2,6 +2,7 @@ prog-c/*
 !prog-c/*.c
 fliperama-c/fliperama
 fliperama-c/fliperama.exe
+fliperama-c/jogadores.csv.tmp
 /1037
 /hello
 __pycache__/
@@ -9,6 +10,7 @@ __pycache__/
 !prog-c/README.md
 prog-cpp/*
 !prog-cpp/*.cpp
+!prog-cpp/README.md
 fliperama-cpp/fliperama
 fliperama-cpp/fliperama.exe
 fliperama-cpp/jogadores.csv.tmp
