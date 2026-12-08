@@ -50,5 +50,3 @@ Conceito esperado nesta versão: B.
 | 4. Arquivo | B | `salvar_jogadores` e `carregar_jogadores` em `jogadores.py`. O CSV tem três cadastros feitos pelo menu. |
 | 5. README | B | As seis seções deste arquivo e o exemplo acima. |
 | 6. Meu jogo | B | `meujogo.py` e `README-meujogo.md`. |
-
-Foi usada IA para ajustar a validação do cadastro, a contagem de partidas e esta documentação.
