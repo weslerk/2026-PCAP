@@ -48,5 +48,3 @@ Conceito desejado **B**.
 | Jogo | `jogar_adivinhe` conta a partida após o acerto e mostra as tentativas. |
 | Arquivo | `carregar` recupera o cadastro. `salvar` grava após cada alteração. |
 | README | Comando para executar, seis comparações e explicação da capacidade. |
-
-Foi usada IA para ajustar a exclusão, a contagem de partidas, a gravação do CSV e esta documentação.
