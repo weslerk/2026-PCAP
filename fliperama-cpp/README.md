@@ -48,5 +48,3 @@ Conceito desejado **B**.
 | Jogos | Adivinhe e Tabuada contam a partida ao terminar. |
 | Arquivo | O CSV é carregado ao abrir e salvo após alterações e partidas. |
 | README | Comando para executar, seis comparações e explicação dos vetores. |
-
-Foi usada IA para revisar esta documentação e conferir o programa com testes locais.
